@@ -106,9 +106,9 @@
 
 	<div class="facts">
 		<span class="pill">{pluralize(item.reports.length, 'report', 'reports')}</span>
-		<span class="pill" title={formatDateTime(item.oldest)}
-			>reported {relativeTime(item.oldest)}</span
-		>
+		<span class="pill" title={formatDateTime(item.oldest)}>
+			reported {relativeTime(item.oldest)}
+		</span>
 		{#each item.categories as c (c.category)}
 			<span class="pill">{CATEGORY_LABELS[c.category]} × {c.count}</span>
 		{/each}

@@ -383,9 +383,9 @@
 <svelte:window onkeydown={onKeydown} />
 
 <header class="bar">
-	<button type="button" class="icon-btn" onclick={back} aria-label="Back"
-		><ArrowLeft size={22} aria-hidden="true" /></button
-	>
+	<button type="button" class="icon-btn" onclick={back} aria-label="Back">
+		<ArrowLeft size={22} aria-hidden="true" />
+	</button>
 	<span class="bar-title">{withheld ? 'Under review' : item.title || 'Untitled'}</span>
 	{#if feedIds}
 		<div class="pager">
@@ -394,15 +394,19 @@
 				class="icon-btn"
 				disabled={prevId === null}
 				onclick={() => go(prevId)}
-				aria-label="Previous meme"><ChevronLeft size={24} aria-hidden="true" /></button
+				aria-label="Previous meme"
 			>
+				<ChevronLeft size={24} aria-hidden="true" />
+			</button>
 			<button
 				type="button"
 				class="icon-btn"
 				disabled={nextId === null}
 				onclick={() => go(nextId)}
-				aria-label="Next meme"><ChevronRight size={24} aria-hidden="true" /></button
+				aria-label="Next meme"
 			>
+				<ChevronRight size={24} aria-hidden="true" />
+			</button>
 		</div>
 	{/if}
 	<ReportButton contentType="meme" contentId={item.id} mine={item.mine} />
@@ -414,8 +418,10 @@
 				aria-label="More actions"
 				aria-haspopup="menu"
 				aria-expanded={menuOpen}
-				onclick={() => (menuOpen = !menuOpen)}><Ellipsis size={22} aria-hidden="true" /></button
+				onclick={() => (menuOpen = !menuOpen)}
 			>
+				<Ellipsis size={22} aria-hidden="true" />
+			</button>
 			{#if menuOpen}
 				<div class="popover" role="menu">
 					<button
@@ -485,27 +491,30 @@
 				{#if item.underReview && !withheld}<p class="review-note"><UnderReviewBadge /></p>{/if}
 				<p class="meta">
 					{#if item.uploader}
-						<span class="by"
-							>by <Avatar thumbKey={item.uploaderAvatar} name={item.uploader} size={24} />
-							{#if item.uploaderId !== null}<a href={userHref(item.uploaderId)} class="name"
-									>{item.uploader}</a
-								>{:else}<span class="name">{item.uploader}</span>{/if}<RoleBadge
+						<span class="by">
+							by <Avatar thumbKey={item.uploaderAvatar} name={item.uploader} size={24} />
+							{#if item.uploaderId !== null}<a href={userHref(item.uploaderId)} class="name">
+									{item.uploader}
+								</a>{:else}<span class="name">{item.uploader}</span>{/if}<RoleBadge
 								role={item.uploaderRole}
 							/>
-							<span aria-hidden="true">·</span></span
-						>
+							<span aria-hidden="true">·</span>
+						</span>
 					{/if}
 					<time datetime={item.createdAt}>{relativeTime(item.createdAt)}</time>
 					·
-					<span class="views" aria-label="{viewCount} {viewCount === 1 ? 'view' : 'views'}"
-						><Eye size={14} aria-hidden="true" /> {viewCount}</span
-					>
+					<span class="views" aria-label="{viewCount} {viewCount === 1 ? 'view' : 'views'}">
+						<Eye size={14} aria-hidden="true" />
+						{viewCount}
+					</span>
 					·
 					<span
 						class="views"
 						aria-label="{commentCount} {commentCount === 1 ? 'comment' : 'comments'}"
-						><MessageCircle size={14} aria-hidden="true" /> {commentCount}</span
 					>
+						<MessageCircle size={14} aria-hidden="true" />
+						{commentCount}
+					</span>
 				</p>
 				{#if item.awardMonth}<p class="award-note"><AwardBadge month={item.awardMonth} /></p>{/if}
 			</div>
@@ -518,9 +527,10 @@
 				aria-disabled={locked ? 'true' : undefined}
 				title={lockTitle}
 				onclick={toggleFavorite}
-				><Star size={22} fill={favorited ? 'currentColor' : 'none'} aria-hidden="true" />
-				<span>{favCount}</span></button
 			>
+				<Star size={22} fill={favorited ? 'currentColor' : 'none'} aria-hidden="true" />
+				<span>{favCount}</span>
+			</button>
 			<div class="votes">
 				<button
 					type="button"
@@ -531,12 +541,13 @@
 					aria-disabled={locked ? 'true' : undefined}
 					title={lockTitle}
 					onclick={() => castVote(1)}
-					><ArrowBigUp
+				>
+					<ArrowBigUp
 						size={26}
 						fill={userVote === 1 ? 'currentColor' : 'none'}
 						aria-hidden="true"
-					/></button
-				>
+					/>
+				</button>
 				<b class="score" class:pos={score > 0} class:neg={score < 0}>{scoreLabel}</b>
 				<button
 					type="button"
@@ -547,20 +558,21 @@
 					aria-disabled={locked ? 'true' : undefined}
 					title={lockTitle}
 					onclick={() => castVote(-1)}
-					><ArrowBigDown
+				>
+					<ArrowBigDown
 						size={26}
 						fill={userVote === -1 ? 'currentColor' : 'none'}
 						aria-hidden="true"
-					/></button
-				>
+					/>
+				</button>
 			</div>
 		</div>
 		{#if reactionError}<p class="error" role="alert">{reactionError}</p>{/if}
 		{#if item.kind === 'image' && !withheld}
 			<p class="remix-row">
-				<a href="{resolve('/create')}?meme={item.id}" class="remix"
-					><WandSparkles size={18} aria-hidden="true" /> Remix</a
-				>
+				<a href="{resolve('/create')}?meme={item.id}" class="remix">
+					<WandSparkles size={18} aria-hidden="true" /> Remix
+				</a>
 			</p>
 		{/if}
 		{#if item.tags.length > 0}
@@ -588,12 +600,12 @@
 			<div class="list-bar">
 				<span class="list-count">{liveCount === 1 ? '1 comment' : `${liveCount} comments`}</span>
 				<div class="sort" role="group" aria-label="Sort comments">
-					<button type="button" aria-pressed={sort === 'top'} onclick={() => setSort('top')}
-						>Top</button
-					>
-					<button type="button" aria-pressed={sort === 'new'} onclick={() => setSort('new')}
-						>New</button
-					>
+					<button type="button" aria-pressed={sort === 'top'} onclick={() => setSort('top')}>
+						Top
+					</button>
+					<button type="button" aria-pressed={sort === 'new'} onclick={() => setSort('new')}>
+						New
+					</button>
 				</div>
 			</div>
 			<ul class="list">

@@ -36,9 +36,9 @@
 			<span class="label">{tab.label}</span>
 		</a>
 	{/each}
-	<a href={resolve('/upload')} class="fab" aria-label="Post a meme"
-		><Plus size={26} strokeWidth={2.5} aria-hidden="true" /></a
-	>
+	<a href={resolve('/upload')} class="fab" aria-label="Post a meme">
+		<Plus size={26} strokeWidth={2.5} aria-hidden="true" />
+	</a>
 	{#each right as tab (tab.href)}
 		<a
 			href={resolve(tab.href as '/')}
@@ -48,9 +48,9 @@
 			<span class="icon">
 				<tab.icon size={22} aria-hidden="true" />
 				{#if tab.href === '/notifications' && unread > 0}
-					<span class="badge" role="img" aria-label="{unread} unread notifications"
-						>{unread > 9 ? '9+' : unread}</span
-					>
+					<span class="badge" role="img" aria-label="{unread} unread notifications">
+						{unread > 9 ? '9+' : unread}
+					</span>
 				{/if}
 			</span>
 			<span class="label">{tab.label}</span>

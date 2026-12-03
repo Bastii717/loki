@@ -99,12 +99,12 @@
 	<b>{withheld ? 'Under review' : item.title || 'Untitled'}</b>
 	{#if item.awardMonth}<div class="award"><AwardBadge month={item.awardMonth} /></div>{/if}
 	{#if item.uploader}
-		<span class="by"
-			>by <Avatar thumbKey={item.uploaderAvatar} name={item.uploader} size={20} />
-			{#if userHref}<a href={userHref} class="name">{item.uploader}</a>{:else}<span class="name"
-					>{item.uploader}</span
-				>{/if}<RoleBadge role={item.uploaderRole} /></span
-		>
+		<span class="by">
+			by <Avatar thumbKey={item.uploaderAvatar} name={item.uploader} size={20} />
+			{#if userHref}<a href={userHref} class="name">{item.uploader}</a>{:else}<span class="name">
+					{item.uploader}
+				</span>{/if}<RoleBadge role={item.uploaderRole} />
+		</span>
 	{/if}
 	{#if item.underReview && !withheld}<UnderReviewBadge />{/if}
 </div>
@@ -119,8 +119,9 @@
 		aria-disabled={locked ? 'true' : undefined}
 		title={locked ? lockMessage(status.value) : undefined}
 		onclick={() => castVote(1)}
-		><ArrowBigUp size={26} fill={userVote === 1 ? 'currentColor' : 'none'} /></button
 	>
+		<ArrowBigUp size={26} fill={userVote === 1 ? 'currentColor' : 'none'} />
+	</button>
 	<b class="score" class:pos={score > 0} class:neg={score < 0}>{scoreLabel}</b>
 	<button
 		type="button"
@@ -131,8 +132,9 @@
 		aria-disabled={locked ? 'true' : undefined}
 		title={locked ? lockMessage(status.value) : undefined}
 		onclick={() => castVote(-1)}
-		><ArrowBigDown size={26} fill={userVote === -1 ? 'currentColor' : 'none'} /></button
 	>
+		<ArrowBigDown size={26} fill={userVote === -1 ? 'currentColor' : 'none'} />
+	</button>
 	<span
 		class="stat"
 		class:on={item.userFavorite}
@@ -140,16 +142,18 @@
 		aria-label="{item.favoriteCount} {item.favoriteCount === 1
 			? 'favorite'
 			: 'favorites'}{item.userFavorite ? ', favorited by you' : ''}"
-		><Star size={22} fill={item.userFavorite ? 'currentColor' : 'none'} /><small
-			>{item.favoriteCount}</small
-		></span
 	>
+		<Star size={22} fill={item.userFavorite ? 'currentColor' : 'none'} /><small>
+			{item.favoriteCount}
+		</small>
+	</span>
 	<a
 		class="stat"
 		href={resolve('/meme/[pid]', { pid: item.id })}
 		aria-label="{item.commentCount} {item.commentCount === 1 ? 'comment' : 'comments'}"
-		><MessageCircle size={22} /><small>{item.commentCount}</small></a
 	>
+		<MessageCircle size={22} /><small>{item.commentCount}</small>
+	</a>
 	<ReportButton contentType="meme" contentId={item.id} mine={item.mine} />
 </div>
 

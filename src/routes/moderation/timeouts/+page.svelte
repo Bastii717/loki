@@ -102,10 +102,10 @@
 	<form onsubmit={submit}>
 		{#if selected}
 			<div class="chosen">
-				<span
-					><strong>{modName(selected.displayName, selected.username)}</strong>
-					<RoleBadge role={selected.role} /> ({ROLE_LABELS[selected.role]})</span
-				>
+				<span>
+					<strong>{modName(selected.displayName, selected.username)}</strong>
+					<RoleBadge role={selected.role} /> ({ROLE_LABELS[selected.role]})
+				</span>
 				<button
 					type="button"
 					class="clear"

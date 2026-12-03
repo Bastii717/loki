@@ -88,8 +88,9 @@
 
 <header class="top season-host">
 	<SeasonEffect season={data.season?.id} />
-	<a href={resolve('/profile')} class="back" aria-label="Back to profile"><ArrowLeft size={22} /></a
-	>
+	<a href={resolve('/profile')} class="back" aria-label="Back to profile">
+		<ArrowLeft size={22} />
+	</a>
 	<h1>Stats</h1>
 </header>
 

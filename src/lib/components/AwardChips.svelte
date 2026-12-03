@@ -14,8 +14,10 @@
 				class="chip"
 				href="{resolve('/awards')}?from={award.month}#{award.month}"
 				aria-label="Meme of the Month, {formatMonthYear(award.month)}"
-				><Trophy size={12} aria-hidden="true" /> {formatMonthYear(award.month)}</a
 			>
+				<Trophy size={12} aria-hidden="true" />
+				{formatMonthYear(award.month)}
+			</a>
 		{/each}
 	</p>
 {/if}

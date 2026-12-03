@@ -56,9 +56,9 @@
 		{/if}
 	{:else if total !== null && total > PREVIEW}
 		<div class="pager">
-			<a href="{resolve('/search')}{query(type)}"
-				>Show all {total === TOTAL_CAP ? `${total}+` : total}</a
-			>
+			<a href="{resolve('/search')}{query(type)}">
+				Show all {total === TOTAL_CAP ? `${total}+` : total}
+			</a>
 		</div>
 	{/if}
 {/snippet}
@@ -80,9 +80,9 @@
 			autocomplete="off"
 			autofocus={!data.q}
 		/>
-		<button type="submit" class="submit" aria-label="Submit search"
-			><Search size={20} aria-hidden="true" /></button
-		>
+		<button type="submit" class="submit" aria-label="Submit search">
+			<Search size={20} aria-hidden="true" />
+		</button>
 	</form>
 
 	{#if data.text !== ''}
@@ -159,16 +159,17 @@
 						<li class="row comment">
 							<span class="author">
 								<Avatar thumbKey={comment.authorAvatar} name={comment.author} size={24} />
-								<a href={resolve('/users/[pid]', { pid: comment.authorId })} class="name"
-									>{comment.author}</a
-								>
+								<a href={resolve('/users/[pid]', { pid: comment.authorId })} class="name">
+									{comment.author}
+								</a>
 								<RoleBadge role={comment.authorRole} />
 							</span>
 							<a href={resolve('/meme/[pid]', { pid: comment.mediaId })} class="body">
-								<span class="excerpt"
-									>{#if hit}{hit.before}<mark>{hit.match}</mark
-										>{hit.after}{:else}{comment.excerpt}{/if}</span
-								>
+								<span class="excerpt">
+									{#if hit}{hit.before}<mark>
+											{hit.match}
+										</mark>{hit.after}{:else}{comment.excerpt}{/if}
+								</span>
 								<span class="meta">
 									<span class="meme-title">{comment.mediaTitle}</span>
 									<time datetime={comment.createdAt}>{formatDateTime(comment.createdAt)}</time>

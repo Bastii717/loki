@@ -195,9 +195,9 @@
 			<p class="error" role="alert">{lockNote || form?.message}</p>
 		{/if}
 
-		<a href={resolve('/create')} class="generator-link"
-			>Make a meme from a template <span aria-hidden="true">→</span></a
-		>
+		<a href={resolve('/create')} class="generator-link">
+			Make a meme from a template <span aria-hidden="true">→</span>
+		</a>
 
 		<label
 			class="drop"
@@ -245,8 +245,9 @@
 							type="button"
 							aria-label="Remove tag {tag}"
 							onclick={() => (tags = tags.filter((t) => t !== tag))}
-							><X size={14} aria-hidden="true" /></button
 						>
+							<X size={14} aria-hidden="true" />
+						</button>
 					</span>
 				{/each}
 				<input

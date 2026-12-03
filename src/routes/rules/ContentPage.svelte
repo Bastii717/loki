@@ -51,8 +51,9 @@
 <!-- Reached from the profile, so the header matches the other profile sub pages. -->
 <header class="top season-host">
 	<SeasonEffect season={data.season?.id} />
-	<a href={resolve('/profile')} class="back" aria-label="Back to profile"><ArrowLeft size={22} /></a
-	>
+	<a href={resolve('/profile')} class="back" aria-label="Back to profile">
+		<ArrowLeft size={22} />
+	</a>
 	<h1>{title}</h1>
 	{#if data.canEdit && !editing}
 		<button type="button" class="edit" onclick={openEditor}>
