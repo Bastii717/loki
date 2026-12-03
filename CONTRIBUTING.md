@@ -70,4 +70,4 @@ The maintainer reviews, may ask for changes, and merges with a merge commit.
 
 ## Releases (maintainer)
 
-Releases are tags. Pushing `vX.Y.Z` on `main` builds the multi-arch image, publishes it to GHCR as `X.Y.Z`, `X.Y`, `vX` and `latest`, and signs it with cosign. The GitHub release carries the notes for operators and members, grouped as Features / Bug fixes / Operations, where Operations says whether migrations run, which variables are new and what to do after the pull. The same text is kept in [CHANGELOG.md](CHANGELOG.md). Details in `docs/deployment.md` under "Releases".
+Releases are tags. Pushing `vX.Y.Z` on `main` builds the linux/amd64 image, publishes it to GHCR as `X.Y.Z`, `X.Y`, `vX` and `latest`, and signs it with cosign. The GitHub release carries the notes for operators and members, grouped as Features / Bug fixes / Operations, where Operations says whether migrations run, which variables are new and what to do after the pull. The same text is kept in [CHANGELOG.md](CHANGELOG.md). Details in `docs/deployment.md` under "Releases".
