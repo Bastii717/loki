@@ -295,8 +295,10 @@
 			class="send"
 			disabled={sending || text.trim() === '' || (editId !== null && text === initialText)}
 			aria-disabled={locked ? 'true' : undefined}
-			title={lockTitle}>{editId !== null ? 'Save' : 'Send'}</button
+			title={lockTitle}
 		>
+			{editId !== null ? 'Save' : 'Send'}
+		</button>
 	</div>
 </form>
 {#if error}

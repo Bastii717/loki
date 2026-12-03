@@ -8,13 +8,13 @@
 </script>
 
 {#if role === 'moderator'}
-	<span class="role" role="img" title="Moderator" aria-label="Moderator"
-		><Shield size={14} aria-hidden="true" /></span
-	>
+	<span class="role" role="img" title="Moderator" aria-label="Moderator">
+		<Shield size={14} aria-hidden="true" />
+	</span>
 {:else if role === 'admin'}
-	<span class="role" role="img" title="Admin" aria-label="Admin"
-		><ShieldCheck size={14} aria-hidden="true" /></span
-	>
+	<span class="role" role="img" title="Admin" aria-label="Admin">
+		<ShieldCheck size={14} aria-hidden="true" />
+	</span>
 {/if}
 
 <style>

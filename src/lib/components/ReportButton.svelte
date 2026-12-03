@@ -31,8 +31,9 @@
 		aria-label="Report"
 		title="Report"
 		onclick={() => (open = true)}
-		><Flag size={variant === 'overlay' ? 18 : 16} aria-hidden="true" /></button
 	>
+		<Flag size={variant === 'overlay' ? 18 : 16} aria-hidden="true" />
+	</button>
 	{#if open}
 		<ReportDialog {contentType} {contentId} onclose={() => (open = false)} />
 	{/if}

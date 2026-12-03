@@ -97,9 +97,9 @@
 		{/if}
 	</span>
 	<div class="actions">
-		<a href={resolve('/search')} class="search" aria-label="Search"
-			><Search size={20} aria-hidden="true" /></a
-		>
+		<a href={resolve('/search')} class="search" aria-label="Search">
+			<Search size={20} aria-hidden="true" />
+		</a>
 		<ThemeToggle />
 		<!-- Sign out lives on the profile page; the open-cases count follows the profile here. -->
 		<a
@@ -125,27 +125,28 @@
 				href="{resolve('/')}{feedQuery(s.key, data.tag)}"
 				class="chip sort"
 				aria-current={data.sort === s.key ? 'true' : undefined}
-				><s.icon size={16} aria-hidden="true" />{s.label}</a
 			>
+				<s.icon size={16} aria-hidden="true" />{s.label}
+			</a>
 		{/each}
 	</nav>
 
 	<ChangelogCard />
 
 	{#if data.sort === 'hof'}
-		<a href={resolve('/awards')} class="awards-link"
-			><Trophy size={14} aria-hidden="true" /> Meme of the Month
-			<span aria-hidden="true">→</span></a
-		>
+		<a href={resolve('/awards')} class="awards-link">
+			<Trophy size={14} aria-hidden="true" /> Meme of the Month
+			<span aria-hidden="true">→</span>
+		</a>
 	{/if}
 
 	{#if data.tag}
 		<p class="active-tag">
 			<span class="chip tag">
 				#{data.tag}
-				<a href="{resolve('/')}{feedQuery(data.sort, null)}" aria-label="Remove tag filter"
-					><X size={14} aria-hidden="true" /></a
-				>
+				<a href="{resolve('/')}{feedQuery(data.sort, null)}" aria-label="Remove tag filter">
+					<X size={14} aria-hidden="true" />
+				</a>
 			</span>
 		</p>
 	{/if}

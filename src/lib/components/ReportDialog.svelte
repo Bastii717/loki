@@ -97,8 +97,10 @@
 					class="primary"
 					disabled={!category || sending}
 					aria-disabled={locked ? 'true' : undefined}
-					title={locked ? lockMessage(status.value) : undefined}>Report</button
+					title={locked ? lockMessage(status.value) : undefined}
 				>
+					Report
+				</button>
 			</div>
 		</form>
 	{/if}

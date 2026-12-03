@@ -116,8 +116,10 @@
 				class="send"
 				aria-label="Add quote"
 				aria-disabled={locked ? 'true' : undefined}
-				title={lockTitle}><Send size={18} /></button
+				title={lockTitle}
 			>
+				<Send size={18} />
+			</button>
 		</div>
 		{#if form?.error}<p class="error" role="alert">{form.error}</p>{/if}
 	</form>

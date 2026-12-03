@@ -165,8 +165,9 @@
 			aria-disabled={locked ? 'true' : undefined}
 			title={locked ? lockMessage(status.value) : undefined}
 			onclick={toggleFavorite}
-			><Star size={20} fill={favorited ? 'currentColor' : 'none'} aria-hidden="true" /></button
 		>
+			<Star size={20} fill={favorited ? 'currentColor' : 'none'} aria-hidden="true" />
+		</button>
 		<ReportButton contentType="meme" contentId={item.id} mine={item.mine} variant="overlay" />
 	</div>
 
@@ -185,21 +186,26 @@
 			{#if item.awardMonth}<p class="award"><AwardBadge month={item.awardMonth} /></p>{/if}
 			<p class="meta">
 				{#if item.uploader}
-					<span class="by"
-						>by <Avatar thumbKey={item.uploaderAvatar} name={item.uploader} size={20} />
+					<span class="by">
+						by <Avatar thumbKey={item.uploaderAvatar} name={item.uploader} size={20} />
 						{#if userHref}<a href={userHref} class="name">{item.uploader}</a>{:else}<span
-								class="name">{item.uploader}</span
-							>{/if}<RoleBadge role={item.uploaderRole} /></span
-					>
+								class="name"
+							>
+								{item.uploader}
+							</span>{/if}<RoleBadge role={item.uploaderRole} />
+					</span>
 				{/if}
 				<span
 					class="stat"
 					aria-label="{item.commentCount} {item.commentCount === 1 ? 'comment' : 'comments'}"
-					><MessageCircle size={14} aria-hidden="true" /> {item.commentCount}</span
 				>
-				<span class="stat" aria-label="{item.viewCount} {item.viewCount === 1 ? 'view' : 'views'}"
-					><Eye size={14} aria-hidden="true" /> {item.viewCount}</span
-				>
+					<MessageCircle size={14} aria-hidden="true" />
+					{item.commentCount}
+				</span>
+				<span class="stat" aria-label="{item.viewCount} {item.viewCount === 1 ? 'view' : 'views'}">
+					<Eye size={14} aria-hidden="true" />
+					{item.viewCount}
+				</span>
 				<time datetime={item.createdAt}>{relativeTime(item.createdAt)}</time>
 			</p>
 		</div>
@@ -214,12 +220,9 @@
 				aria-disabled={locked ? 'true' : undefined}
 				title={locked ? lockMessage(status.value) : undefined}
 				onclick={() => castVote(1)}
-				><ArrowBigUp
-					size={26}
-					fill={userVote === 1 ? 'currentColor' : 'none'}
-					aria-hidden="true"
-				/></button
 			>
+				<ArrowBigUp size={26} fill={userVote === 1 ? 'currentColor' : 'none'} aria-hidden="true" />
+			</button>
 			<b class="score" class:pos={score > 0} class:neg={score < 0}>{scoreLabel}</b>
 			<button
 				type="button"
@@ -230,12 +233,13 @@
 				aria-disabled={locked ? 'true' : undefined}
 				title={locked ? lockMessage(status.value) : undefined}
 				onclick={() => castVote(-1)}
-				><ArrowBigDown
+			>
+				<ArrowBigDown
 					size={26}
 					fill={userVote === -1 ? 'currentColor' : 'none'}
 					aria-hidden="true"
-				/></button
-			>
+				/>
+			</button>
 		</div>
 	</div>
 	{#if note}<p class="error" role="alert">{note}</p>{/if}

@@ -144,8 +144,10 @@
 				<time datetime={item.createdAt}>{relativeTime(item.createdAt)}</time>
 				{#if item.editedAt !== null}<span
 						class="edited"
-						title="Edited {formatDateTime(item.editedAt)}">(edited)</span
-					>{/if}
+						title="Edited {formatDateTime(item.editedAt)}"
+					>
+						(edited)
+					</span>{/if}
 				<span class="actions">
 					{#if canDelete}
 						<button
@@ -154,8 +156,10 @@
 							onclick={remove}
 							aria-disabled={section.locked ? 'true' : undefined}
 							title={section.lockTitle}
-							aria-label="Delete comment by {item.author}">Delete</button
+							aria-label="Delete comment by {item.author}"
 						>
+							Delete
+						</button>
 					{/if}
 					<ReportButton contentType="comment" contentId={item.id} {mine} />
 				</span>
@@ -184,8 +188,10 @@
 				<p class="text">
 					{#each parts as part, i (i)}{#if part.kind === 'text'}{part.text}{:else if item.mentions[part.id] !== undefined}<a
 								href={userHref(part.id)}
-								class="mention">@{item.mentions[part.id]}</a
-							>{:else}@unknown member{/if}{/each}
+								class="mention"
+							>
+								@{item.mentions[part.id]}
+							</a>{:else}@unknown member{/if}{/each}
 				</p>
 			{/if}
 		{/if}
@@ -202,15 +208,16 @@
 								aria-disabled={section.locked ? 'true' : undefined}
 								title={section.lockTitle}
 								onclick={() => castVote(1)}
-								><ArrowBigUp
+							>
+								<ArrowBigUp
 									size={18}
 									fill={item.userVote === 1 ? 'currentColor' : 'none'}
 									aria-hidden="true"
-								/></button
-							>{/if}
-						<b class="score" class:pos={item.score > 0} class:neg={item.score < 0}
-							><span class="sr-only">Score </span>{scoreLabel}</b
-						>
+								/>
+							</button>{/if}
+						<b class="score" class:pos={item.score > 0} class:neg={item.score < 0}>
+							<span class="sr-only">Score </span>{scoreLabel}
+						</b>
 						{#if canVote}<button
 								type="button"
 								class="arrow down"
@@ -220,12 +227,13 @@
 								aria-disabled={section.locked ? 'true' : undefined}
 								title={section.lockTitle}
 								onclick={() => castVote(-1)}
-								><ArrowBigDown
+							>
+								<ArrowBigDown
 									size={18}
 									fill={item.userVote === -1 ? 'currentColor' : 'none'}
 									aria-hidden="true"
-								/></button
-							>{/if}
+								/>
+							</button>{/if}
 					</span>
 				{/if}
 				{#if !item.deleted}
@@ -237,8 +245,10 @@
 						aria-expanded={replying}
 						aria-disabled={section.locked ? 'true' : undefined}
 						title={section.lockTitle}
-						onclick={toggleReply}><Reply size={16} aria-hidden="true" /> Reply</button
+						onclick={toggleReply}
 					>
+						<Reply size={16} aria-hidden="true" /> Reply
+					</button>
 				{/if}
 				{#if canEdit || editing}
 					<button
@@ -249,8 +259,10 @@
 						aria-expanded={editing}
 						aria-disabled={section.locked ? 'true' : undefined}
 						title={section.lockTitle}
-						onclick={toggleEdit}><Pencil size={16} aria-hidden="true" /> Edit</button
+						onclick={toggleEdit}
 					>
+						<Pencil size={16} aria-hidden="true" /> Edit
+					</button>
 				{/if}
 				{#if node.replies.length > 0}
 					<button
