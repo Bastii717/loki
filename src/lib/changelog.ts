@@ -3,6 +3,10 @@ export type ChangelogEntry = { id: string; lines: string[] };
 // Newest first. Add an entry per release; the feed card shows CHANGELOG[0] once per id.
 export const CHANGELOG: ChangelogEntry[] = [
 	{
+		id: 'v1.10.2',
+		lines: ['Library and security updates under the hood; nothing changes in how Loki works.']
+	},
+	{
 		id: 'v1.10.1',
 		lines: ['The Advent theme now switches on earlier: November 22 instead of December 1.']
 	},

@@ -2,6 +2,18 @@
 
 Release notes per version, newest first. The same notes are on the GitHub Releases page; each release is a tag `vX.Y.Z` and a signed container image.
 
+## v1.10.2 (2026-12-03)
+
+### Changes
+
+* dependencies: nodemailer 10.6.1, openid-client 6.9.1, marked 18.3, isomorphic-dompurify 4.9, AWS SDK 3.1178 at runtime; SvelteKit 3.4, Svelte 5.59, Vite 8.4, Vitest 5.1.2, prettier-plugin-svelte 4.2 and friends in the toolchain
+* security: minimatch 11.0.10 (GHSA-cf2h-pxjq-68xw) and cross-spawn 7.1.2 (GHSA-ghv9-86vm-4v8m) in the development toolchain; neither ships in the image
+* ci: cosign-installer 4.1.4
+
+### Operations
+
+* no migrations and no new environment variables; pull the image and restart
+
 ## v1.10.1 (2026-11-18)
 
 ### Changes
