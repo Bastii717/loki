@@ -2,6 +2,18 @@
 
 Release notes per version, newest first. The same notes are on the GitHub Releases page; each release is a tag `vX.Y.Z` and a signed container image.
 
+## v1.10.3 (2026-12-13)
+
+### Changes
+
+* dependencies: nodemailer 10.6.3, postgres 4.2, sharp 0.35.6, marked 18.4, AWS SDK 3.1184 at runtime; Svelte 5.60, svelte-check 4.7.9, Vite 8.4.1, ESLint 10.16, Prettier 3.10.2, Playwright 1.65.2 in the toolchain
+* backup: the backup container moves to alpine 3.25 (postgresql17-client 17.12, rclone 1.76); rebuild it with `docker compose build backup`
+* ci: actions/setup-node 7.2.0
+
+### Operations
+
+* no migrations and no new environment variables; pull the image, rebuild the backup container and restart
+
 ## v1.10.2 (2026-12-03)
 
 ### Changes
