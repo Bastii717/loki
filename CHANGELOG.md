@@ -2,6 +2,16 @@
 
 Release notes per version, newest first. The same notes are on the GitHub Releases page; each release is a tag `vX.Y.Z` and a signed container image.
 
+## v1.10.4 (2026-12-14)
+
+### Changes
+
+* dependencies: nodemailer 10.6.6, postgres 4.3, isomorphic-dompurify 4.10, marked 18.4.1, AWS SDK 3.1189, Fontsource 5.3.1 and SvelteKit 3.5.2 with adapter-node 6.0.7 at runtime; Vite 8.4.2, typescript-eslint 8.75, jsdom 31.2, Playwright 1.66 in the toolchain
+
+### Operations
+
+* no migrations and no new environment variables; pull the image and restart
+
 ## v1.10.3 (2026-12-13)
 
 ### Changes
